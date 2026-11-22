@@ -59,7 +59,7 @@ def cache_configuration(samples: dict, expected: bool) -> dict:
     config = dict(labels)
 
     if value != 1 or config.get("enable_prefix_caching") != str(expected):
-        raise ValueError("Running prefix caching does not match the expected treatment")
+        raise ValueError("Running KV cache reuse setting does not match the expected treatment")
 
     if float(config.get("gpu_memory_utilization", "nan")) != 0.8:
         raise ValueError("Running GPU memory target does not match 0.80")
@@ -192,7 +192,7 @@ def interval_summary(before: dict, after: dict) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Inspect prefix-cache counter changes between two saved snapshots."
+        description="Inspect KV cache reuse counter changes between two saved snapshots."
     )
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)

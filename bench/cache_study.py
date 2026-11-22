@@ -372,7 +372,7 @@ async def run_study(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Prepare and run a focused prefix-cache study with manual deployments."
+        description="Prepare and run a focused KV cache reuse study with manual deployments."
     )
     commands = parser.add_subparsers(dest="command", required=True)
     prepare = commands.add_parser(

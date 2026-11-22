@@ -560,7 +560,7 @@ def _write_figures(comparison: dict, directory: Path):
     sample_size = str(sizes[0]) if len(sizes) == 1 else f"{sizes[0]}–{sizes[-1]}"
     label_figure(
         figure,
-        "Prefix-cache latency by scenario",
+        "KV cache reuse latency by scenario",
         "Approximately 2048 input tokens · Output limit 128 · Two paired rounds",
         f"n = {sample_size} successful requests per cell · "
         "p95 is descriptive · No confidence intervals",

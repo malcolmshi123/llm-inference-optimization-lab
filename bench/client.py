@@ -5,7 +5,7 @@ import time
 
 from bench.async_client import StreamingResponseError
 
-MODEL_NAME = "Qwen/Qwen3-4B-Instruct-2507"
+from server_config import MODEL_NAME
 
 VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "")
 MODAL_PROXY_KEY = os.environ.get("MODAL_PROXY_KEY", "")
@@ -90,11 +90,8 @@ def send_streaming_request():
             print()
             print("Status: ", response.status_code)
 
-        if first_token_time is not None:
-            ttft_ms = (first_token_time - start_time) * 1000
-            print(f"Time to first token: {ttft_ms:.2f} ms")
-        else:
-            print("No tokens received.")
+        ttft_ms = (first_token_time - start_time) * 1000
+        print(f"Time to first token: {ttft_ms:.2f} ms")
 
         e2e_time_ms = (end_time - start_time) * 1000
         print(f"End-to-end time: {e2e_time_ms:.2f} ms")

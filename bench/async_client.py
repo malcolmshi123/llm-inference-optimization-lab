@@ -8,6 +8,7 @@ import time
 from datetime import datetime
 from bench.workloads import generate_prompt
 from bench.batch_results import save_results_json, save_results_csv
+from server_config import MODEL_NAME
 
 def positive_int(raw: str) -> int:
     try:
@@ -19,8 +20,6 @@ def positive_int(raw: str) -> int:
         raise argparse.ArgumentTypeError("must be a positive integer")
 
     return value
-
-MODEL_NAME = "Qwen/Qwen3-4B-Instruct-2507"
 
 VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "")
 MODAL_PROXY_KEY = os.environ.get("MODAL_PROXY_KEY", "")
@@ -105,7 +104,6 @@ async def send_streaming_request(
             if content:
                 if first_token_time is None:
                     first_token_time = time.perf_counter()
-                # print(content, end="", flush=True)
                 content_chunks.append(content)
 
         end_time = time.perf_counter()
@@ -127,13 +125,8 @@ async def send_streaming_request(
             raise StreamingResponseError("Missing or invalid token usage.")
 
         generated_text = "".join(content_chunks)
-        # print("Generated text:", repr(generated_text))
 
-        ttft_ms = (
-            (first_token_time - start_time) * 1000
-            if first_token_time is not None
-            else None
-        )
+        ttft_ms = (first_token_time - start_time) * 1000
         e2e_ms = (end_time - start_time) * 1000
 
         return {
@@ -225,10 +218,7 @@ async def main():
 
         print("Status: ", result["status_code"])
         print("Generated text:", repr(result["generated_text"]))
-        if result["ttft_ms"] is not None:
-            print(f"TTFT: {result['ttft_ms']:.2f} ms")
-        else:
-            print("TTFT: N/A (no generated text)")
+        print(f"TTFT: {result['ttft_ms']:.2f} ms")
         print(f"E2E: {result['e2e_ms']:.2f} ms")
         print(f"Prompt tokens: {result['prompt_tokens']}")
         print(f"Completion tokens: {result['completion_tokens']}")
