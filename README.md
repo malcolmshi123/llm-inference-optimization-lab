@@ -12,6 +12,15 @@ excerpts. Questions are AI-authored and curated against answer evidence. AIPerf
 simulates arrivals; this is a serving experiment, with no production traffic or
 validated answer-accuracy claim.
 
+## System architecture
+
+![Curated filing prompts feed AIPerf on Windows; authenticated streaming requests reach vLLM on Modal A10, and saved client results, server metrics, and separate GPU traces feed offline analysis.](figures/system-architecture.svg)
+
+The Python runner restarts vLLM for each condition inside one retained Modal
+container via the Modal SDK. AIPerf sends requests through the authenticated
+streaming proxy. Saved results, Prometheus snapshots, and separate profiling
+traces are validated offline. [Editable diagram](figures/system-architecture.html).
+
 ## Findings
 
 The [validated A10 study](inference-runs/filings/a10-study-01/study-summary.json)
@@ -21,6 +30,8 @@ long excerpts and generated 247 output tokens. Answers matched within each
 comparison pair. There are 18 unique questions, repeated across conditions.
 
 ### Prefix caching
+
+![Median first-token and full-response latency with caching off and on, shown separately for both A10 rounds.](figures/01_cache_latency.png)
 
 | Measurement | Round 1: cache off / on | Round 2: cache off / on |
 |---|---:|---:|
@@ -33,6 +44,8 @@ Cache-on median request latency was 55.3% and 46.7% lower, and output throughput
 was 54.9% and 24.5% higher. Each enabled run reused 15,968 input tokens: 66.11%
 fewer newly computed prefill tokens. The counters quantify tokens reused;
 GPU time is measured separately below.
+
+![Output throughput and newly computed prefill tokens for each caching condition and round.](figures/02_cache_reuse.png)
 
 Round 1 ran off/on; round 2 ran on/off with a different passage order. Both used
 Poisson arrivals at 8 requests/s, concurrency cap 8, and budget 2048. No
@@ -49,6 +62,8 @@ median full-response latency changed by less than 0.2% in either direction.
 Both treatment orders were tested. This workload gives little reason to prefer
 4096; it does not establish a generally optimal budget.
 
+![Median first-token latency and output throughput at token budgets 2048 and 4096, with caching disabled.](figures/03_scheduling_budget.png)
+
 ### GPU diagnostic
 
 A separate profiled off/on pair recorded 24,154 versus 8,186 context tokens in
@@ -58,6 +73,8 @@ from 38,466 to 60,396; count and duration measure different things.
 
 This single diagnostic pair includes profiler overhead. It does not measure GPU
 utilization, isolate prefill GPU time, or establish an unprofiled speedup.
+
+![Summed GPU kernel duration decreased while kernel call count increased in the separate profiled caching pair.](figures/04_gpu_diagnostic.png)
 
 [Profiling report](inference-runs/filings/a10-study-01/profiling-summary.json)
 
@@ -100,6 +117,12 @@ python -m bench.filing_bench summarize \
 [Validation](docs/validation.md) covers raw-result reconciliation and hardware
 checks. [Profiling](docs/profiling.md) explains trace validation and its limits.
 
+Regenerate the figures from the checked-in evidence, without inference:
+
+```bash
+python -m bench.filing_figures
+```
+
 ## Repository structure
 
 | Path | Responsibility |
@@ -108,6 +131,7 @@ checks. [Profiling](docs/profiling.md) explains trace validation and its limits.
 | `bench/aiperf_client.py`, `bench/filing_bench.py` | External client adapter, result validation, command interface |
 | `bench/filing_session.py` | Explicit cache, scheduling, and profiling condition list |
 | `bench/filing_analysis.py`, `bench/hardware.py` | Offline analysis and strict hardware checks |
+| `bench/filing_figures.py`, `figures/` | Validated figure generation and PNG/SVG exports |
 | `bench/server_session.py` | Engine lifecycle and streaming proxy |
 | `modal_app.py`, `modal_session_app.py`, `server_config.py` | Direct/retained serving and shared settings |
 | `inference-runs/filings/a10-study-01/` | Final validated evidence |

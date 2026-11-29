@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filing benchmark architecture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #ffffff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
+    main { max-width: 960px; min-width: 0; margin: auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    svg text { font-family: Arial, Helvetica, sans-serif; fill: #17212b; }
+    svg .name { font-size: 18px; font-weight: 600; }
+    svg .detail { font-size: 13px; fill: #58616b; }
+    svg .zone-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; fill: #58616b; }
+    svg .arrow-label { font-family: Consolas, monospace; font-size: 11px; fill: #0072B2; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+<main>
+<div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 64 960 444" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
+  <title id="system-architecture-title">Filing benchmark architecture</title>
+  <desc id="system-architecture-desc">Curated filing prompts feed AIPerf on Windows, authenticated requests reach vLLM on Modal, and client results, server metrics, and separate profiling traces feed offline validation and figures.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#58616b"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#0072B2"/></marker>
+  </defs>
+  <rect y="64" width="960" height="444" fill="#ffffff"/>
+
+  <rect x="24" y="88" width="336" height="300" rx="8" fill="#ffffff" stroke="#87919b" stroke-dasharray="5 4"/>
+  <rect x="568" y="88" width="368" height="300" rx="8" fill="#ffffff" stroke="#87919b" stroke-dasharray="5 4"/>
+  <text x="48" y="112" class="zone-label">WINDOWS · GIT BASH</text>
+  <text x="592" y="112" class="zone-label">MODAL · RETAINED A10 CONTAINER</text>
+
+  <g fill="none" stroke="#58616b" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M192 212V260"/>
+    <path d="M748 212V260"/>
+    <path d="M192 360V408"/>
+    <path d="M748 360V408" stroke-dasharray="5 4"/>
+    <path d="M336 444H376"/>
+    <path d="M624 444H584"/>
+  </g>
+  <g fill="none" stroke="#0072B2" stroke-width="1.8" marker-end="url(#arrow-link)">
+    <path d="M336 284H440Q448 284 448 276V180Q448 172 456 172H592"/>
+    <path d="M592 196H488Q480 196 480 204V324Q480 332 472 332H336" stroke-dasharray="5 4"/>
+  </g>
+
+  <rect x="372" y="216" width="68" height="20" fill="#ffffff"/>
+  <text x="406" y="230" text-anchor="middle" class="arrow-label">HTTPS</text>
+  <rect x="488" y="252" width="56" height="20" fill="#ffffff"/>
+  <text x="516" y="266" text-anchor="middle" class="arrow-label">SSE</text>
+  <rect x="756" y="224" width="112" height="20" fill="#ffffff"/>
+  <text x="812" y="238" text-anchor="middle" class="arrow-label">LOOPBACK</text>
+
+  <g fill="#f5f7f9" stroke="#87919b" stroke-width="1.2">
+    <rect x="48" y="132" width="288" height="80" rx="6"/>
+    <rect x="48" y="260" width="288" height="100" rx="6"/>
+    <rect x="592" y="132" width="312" height="80" rx="6"/>
+    <rect x="48" y="408" width="288" height="76" rx="6"/>
+    <rect x="376" y="408" width="208" height="76" rx="6"/>
+    <rect x="624" y="408" width="280" height="76" rx="6"/>
+  </g>
+  <rect x="592" y="260" width="312" height="100" rx="6" fill="#f5f7f9" stroke="#C55A11" stroke-width="2"/>
+
+  <g text-anchor="middle">
+    <text x="192" y="166" class="name">Curated filing prompts</text>
+    <text x="192" y="190" class="detail">Six public 10-Ks · 18 questions</text>
+    <text x="192" y="292" class="name">AIPerf + Python runner</text>
+    <text x="192" y="316" class="detail">Poisson arrivals · Streaming timings</text>
+    <text x="192" y="340" class="detail">Fresh engine for each condition</text>
+    <text x="748" y="166" class="name">Authenticated streaming proxy</text>
+    <text x="748" y="190" class="detail">Modal proxy auth · ASGI forwarding</text>
+    <text x="748" y="292" class="name">vLLM · Qwen3-4B</text>
+    <text x="748" y="316" class="detail">NVIDIA A10 · BF16 · Chunked prefill</text>
+    <text x="748" y="340" class="detail">Prefix caching and token-budget controls</text>
+    <text x="192" y="440" class="name">Client evidence</text>
+    <text x="192" y="464" class="detail">Raw AIPerf exports + run records</text>
+    <text x="480" y="440" class="name">Offline validation</text>
+    <text x="480" y="464" class="detail">Comparisons + figures</text>
+    <text x="764" y="440" class="name">Server evidence</text>
+    <text x="764" y="464" class="detail">Prometheus + separate worker traces</text>
+  </g>
+</svg>
+</div>
+</main>
+</body>
+</html>

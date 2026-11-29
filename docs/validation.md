@@ -52,12 +52,29 @@ names to runtime identity, and reconciles annotated context tokens with newly
 computed prefill tokens. It requires one annotated GPU worker per treatment.
 Results should match the [saved diagnostic](../inference-runs/filings/a10-study-01/profiling-summary.json).
 
+## README figures
+
+```bash
+python -m bench.filing_figures
+```
+
+This revalidates all ten conditions against raw AIPerf exports, server counters,
+and profiling traces before writing four PNG/SVG pairs under `figures/`.
+It checks the shared hardware and client controls, keeps both rounds separate,
+and leaves measured evidence unchanged. Each image embeds source record hashes
+and measurement values. Running it again replaces the generated figures.
+Use `--output-dir /path/to/new-figures` to write elsewhere.
+
+The charts share a blue/orange palette in `bench/plot_style.py`. The
+[architecture HTML](../figures/system-architecture.html) is the editable source
+for its README SVG.
+
 ## Regression checks
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MPLBACKEND=Agg \
   python -m unittest tests.test_filing_analysis tests.test_filing_bench \
-  tests.test_filing_session tests.test_aiperf_client -v
+  tests.test_filing_session tests.test_aiperf_client tests.test_filing_figures -v
 ```
 
 An optional full CPU suite is `python -m unittest discover -s tests -v`.
