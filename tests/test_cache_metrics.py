@@ -13,6 +13,7 @@ from server_config import MODEL_NAME
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
 def metric_text(
     *,
     tokens=0,
@@ -29,8 +30,10 @@ def metric_text(
         "\n".join(
             [
                 f"process_start_time_seconds {identity}",
-                f'vllm:cache_config_info{{enable_prefix_caching="{expected}",'
-                'gpu_memory_utilization="0.8",engine="0"} 1',
+                (
+                    f'vllm:cache_config_info{{enable_prefix_caching="{expected}",'
+                    'gpu_memory_utilization="0.8",engine="0"} 1'
+                ),
                 f"vllm:num_requests_running{{{labels}}} 0",
                 f"vllm:num_requests_waiting{{{labels}}} 0",
                 f"vllm:prefix_cache_queries_total{{{labels}}} {tokens}",
@@ -51,6 +54,7 @@ def metric_text(
         )
         + "\n"
     )
+
 
 class CacheMetricsTests(unittest.TestCase):
     def test_completed_requests_exclude_baseline_and_match_finish_reasons(self):
@@ -191,10 +195,14 @@ class CacheMetricsTests(unittest.TestCase):
 
     def test_historical_eight_request_diagnostic(self):
         before = parse_metrics(
-            (ROOT / "metrics" / "metrics-before-long.txt").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "cache-metrics" / "before.prom").read_text(
+                encoding="utf-8"
+            )
         )
         after = parse_metrics(
-            (ROOT / "metrics" / "metrics-after-long.txt").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "cache-metrics" / "after.prom").read_text(
+                encoding="utf-8"
+            )
         )
         summary = interval_summary(before, after)
 
@@ -281,6 +289,7 @@ class CacheMetricsTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             parse_metrics(metric_text() + "process_start_time_seconds 100\n")
+
 
 if __name__ == "__main__":
     unittest.main()

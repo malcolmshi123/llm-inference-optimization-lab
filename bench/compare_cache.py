@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from bench.batch_results import write_json
 from bench.cache_metrics import (
     cache_configuration,
     interval_summary,
@@ -16,7 +17,7 @@ from bench.cache_metrics import (
     process_identity,
     validate_completed_requests,
 )
-from bench.cache_study import startup_command, write_json
+from bench.cache_study import startup_command
 from bench.cache_workloads import SCENARIOS, load_manifest
 from bench.plot_style import BLUE, FIGURE_STYLE, ORANGE, label_figure
 from bench.server_timings import timing_summary

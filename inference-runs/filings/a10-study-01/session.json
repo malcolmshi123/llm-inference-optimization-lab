@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "started_at": "2026-11-28T18:28:29.828697+00:00",
+  "measurement_path": "modal-asgi-loopback-v1",
+  "suite": "all",
+  "client_name": "aiperf",
+  "client_protocol": "aiperf-inputs-json-v1",
+  "client_version": "0.14.0",
+  "ended_at": "2026-11-28T18:40:53.448077+00:00"
+}

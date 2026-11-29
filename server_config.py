@@ -8,6 +8,7 @@ MODEL_NAME = "Qwen/Qwen3-4B-Instruct-2507"
 MODEL_REVISION = "cdbee75f17c01a7cc42f958dc650907174af0554"
 VLLM_VERSION = "0.21.0"
 GPU_TYPE = "A10"
+SERVER_SCALEDOWN_SECONDS = 900
 VLLM_PORT = 8000
 MAX_MODEL_LENGTH = 4096
 
@@ -16,6 +17,7 @@ TOKEN_BUDGET_ENV = "INFERENCE_LAB_MAX_NUM_BATCHED_TOKENS"
 PROFILE_SESSION_ENV = "INFERENCE_LAB_PROFILE_SESSION"
 PROFILE_ROOT = "/profiles"
 PROFILE_VOLUME_NAME = "inference-lab-profiles"
+
 
 @dataclass(frozen=True)
 class ServerConfig:
@@ -128,3 +130,46 @@ class ServerConfig:
             )
 
         return command
+
+
+def build_modal_resources(*, enable_profiling=False):
+    import modal
+
+    config = ServerConfig.from_env()
+
+    hf_cache_path = "/root/.cache/huggingface"
+    vllm_cache_path = "/root/.cache/vllm"
+
+    vllm_image = (
+        modal.Image.from_registry(
+            "nvidia/cuda:12.9.0-devel-ubuntu22.04", add_python="3.12"
+        )
+        .entrypoint([])
+        .uv_pip_install(f"vllm=={VLLM_VERSION}")
+        .env(
+            {
+                "HF_HOME": hf_cache_path,
+                "VLLM_CACHE_ROOT": vllm_cache_path,
+                **config.environment(),
+            }
+        )
+        .add_local_python_source("server_config", "bench.hardware")
+    )
+
+    hf_cache_volume = modal.Volume.from_name(
+        "inference-lab-hf-cache", create_if_missing=True
+    )
+    vllm_cache_volume = modal.Volume.from_name(
+        "inference-lab-vllm-cache", create_if_missing=True
+    )
+
+    cache_mounts = {
+        hf_cache_path: hf_cache_volume,
+        vllm_cache_path: vllm_cache_volume,
+    }
+
+    if enable_profiling or config.profile_session is not None:
+        cache_mounts[PROFILE_ROOT] = modal.Volume.from_name(
+            PROFILE_VOLUME_NAME, create_if_missing=True
+        )
+    return vllm_image, cache_mounts

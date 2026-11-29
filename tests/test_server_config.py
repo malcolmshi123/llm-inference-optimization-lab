@@ -1,8 +1,11 @@
 import json
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 from server_config import (
+    GPU_TYPE,
     MODEL_REVISION,
     PREFIX_CACHING_ENV,
     PROFILE_SESSION_ENV,
@@ -10,8 +13,22 @@ from server_config import (
     ServerConfig,
 )
 
+
 class ServerConfigTests(unittest.TestCase):
+    def test_offline_configuration_import_does_not_require_modal(self):
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; sys.modules['modal'] = None; import server_config",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
     def test_defaults_pin_revisions_and_experimental_controls(self):
+        self.assertEqual(GPU_TYPE, "A10")
         config = ServerConfig.from_env({})
         command = config.command()
 
@@ -181,6 +198,7 @@ class ServerConfigTests(unittest.TestCase):
         self.assertEqual(
             ServerConfig(profile_session="A" * 64).profile_session, "A" * 64
         )
+
 
 if __name__ == "__main__":
     unittest.main()

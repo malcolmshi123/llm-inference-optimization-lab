@@ -1,0 +1,7 @@
+phase,sample,http_status,total_s
+before,1,200,0.3600000000005821
+before,2,200,0.25
+before,3,200,0.23399999999674037
+after,1,200,0.25
+after,2,200,0.23399999999674037
+after,3,200,0.25

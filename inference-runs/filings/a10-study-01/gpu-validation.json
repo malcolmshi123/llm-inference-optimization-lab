@@ -1,0 +1,11 @@
+{
+  "hardware_validation": "matched",
+  "run_count": 10,
+  "gpu": {
+    "name": "NVIDIA A10",
+    "memory_mib": 23028,
+    "driver_version": "620.70.06"
+  },
+  "physical_gpu_validation": "matched",
+  "container_validation": "matched"
+}

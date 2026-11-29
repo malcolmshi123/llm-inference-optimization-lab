@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 
 from bench.async_client import run_batch
+from bench.batch_results import utc_now, write_json, write_text
 from bench.cache_metrics import (
     cache_configuration,
     interval_summary,
@@ -16,10 +17,11 @@ from bench.cache_metrics import (
     process_identity,
     validate_completed_requests,
 )
-from bench.cache_study import client_metadata, utc_now, write_json, write_text
+from bench.cache_study import client_metadata
 from bench.cache_workloads import load_manifest
 from bench.workloads import generate_prompt
 from server_config import PROFILE_VOLUME_NAME, ServerConfig
+
 
 async def capture(
     client,

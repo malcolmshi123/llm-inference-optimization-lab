@@ -9,13 +9,13 @@ import platform
 import shlex
 import subprocess
 import time
-from datetime import datetime, timezone
 from importlib.metadata import version
 from pathlib import Path
 
 import httpx
 
 from bench.async_client import positive_int, run_batch
+from bench.batch_results import utc_now, write_json, write_text
 from bench.cache_metrics import (
     cache_configuration,
     interval_summary,
@@ -29,26 +29,6 @@ from bench.workloads import generate_prompt
 from server_config import GPU_TYPE, VLLM_VERSION, ServerConfig
 
 ROOT = Path(__file__).resolve().parents[1]
-
-def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-def write_text(path: Path, text: str):
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(text, encoding="utf-8")
-    for attempt in range(5):
-        try:
-            temporary.replace(path)
-            return
-        except PermissionError:
-            if attempt == 4:
-                raise
-            time.sleep(0.05 * 2**attempt)
-
-def write_json(path: Path, value: dict):
-    write_text(
-        path, json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    )
 
 def save_run(directory: Path, run: dict):
     write_json(directory / "run.json", run)
@@ -402,6 +382,7 @@ def main():
                 raise ValueError("Workload output already exists")
 
             from transformers import AutoTokenizer
+
             from server_config import MODEL_NAME, MODEL_REVISION
 
             tokenizer = AutoTokenizer.from_pretrained(

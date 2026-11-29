@@ -1,0 +1,1564 @@
+{
+  "kernel_count": 60396,
+  "summed_kernel_ms": 3276.631978,
+  "kernel_span_ms": 3340.698724609375,
+  "kernel_union_ms": 3273.2106826171876,
+  "timeline_gap_ms": 0.5,
+  "timeline_kernel_intervals_ms": [
+    [
+      3.285111328125,
+      0.4105302734375
+    ],
+    [
+      19.77873046875,
+      0.2960009765625
+    ],
+    [
+      24.2588486328125,
+      0.196064453125
+    ],
+    [
+      25.5466943359375,
+      0.740453125
+    ],
+    [
+      28.87650390625,
+      151.203865234375
+    ],
+    [
+      180.6848515625,
+      2561.7475
+    ],
+    [
+      2746.58466015625,
+      0.543490234375
+    ],
+    [
+      2748.11666796875,
+      595.86716796875
+    ]
+  ],
+  "device_properties": [
+    {
+      "id": 0,
+      "name": "NVIDIA A10",
+      "totalGlobalMem": 23707451392,
+      "computeMajor": 8,
+      "computeMinor": 6,
+      "maxThreadsPerBlock": 1024,
+      "maxThreadsPerMultiprocessor": 1536,
+      "regsPerBlock": 65536,
+      "warpSize": 32,
+      "sharedMemPerBlock": 49152,
+      "numSms": 72,
+      "regsPerMultiprocessor": 65536,
+      "sharedMemPerBlockOptin": 101376,
+      "sharedMemPerMultiprocessor": 102400
+    }
+  ],
+  "kernels": [
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+      "calls": 540,
+      "total_ms": 605.502564,
+      "mean_ms": 1.1213010444444445
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+      "calls": 4032,
+      "total_ms": 586.282687,
+      "mean_ms": 0.14540741245039684
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+      "calls": 1620,
+      "total_ms": 339.95927500000005,
+      "mean_ms": 0.20985140432098764
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x3_tn",
+      "calls": 2736,
+      "total_ms": 297.009673,
+      "mean_ms": 0.10855616703216374
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)",
+      "calls": 3240,
+      "total_ms": 259.291236,
+      "mean_ms": 0.08002815925925925
+    },
+    {
+      "name": "void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>, float, float)",
+      "calls": 1667,
+      "total_ms": 187.063381,
+      "mean_ms": 0.11221558548290342
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+      "calls": 144,
+      "total_ms": 145.99209,
+      "mean_ms": 1.0138339583333333
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)",
+      "calls": 540,
+      "total_ms": 135.912261,
+      "mean_ms": 0.2516893722222222
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params)",
+      "calls": 3636,
+      "total_ms": 113.808474,
+      "mean_ms": 0.031300460396039606
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x6_tn",
+      "calls": 69,
+      "total_ms": 110.33463400000001,
+      "mean_ms": 1.5990526666666667
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn",
+      "calls": 2124,
+      "total_ms": 104.354352,
+      "mean_ms": 0.04913105084745763
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+      "calls": 72,
+      "total_ms": 59.200752,
+      "mean_ms": 0.8222326666666666
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8::Params)",
+      "calls": 180,
+      "total_ms": 44.126273,
+      "mean_ms": 0.24514596111111112
+    },
+    {
+      "name": "triton_poi_fused_mul_silu_slice_1",
+      "calls": 4176,
+      "total_ms": 42.799327,
+      "mean_ms": 0.010248880986590037
+    },
+    {
+      "name": "triton_red_fused_fused_add_rms_norm_2",
+      "calls": 4176,
+      "total_ms": 28.149449,
+      "mean_ms": 0.006740768438697318
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+      "calls": 108,
+      "total_ms": 26.277924,
+      "mean_ms": 0.2433141111111111
+    },
+    {
+      "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+      "calls": 72,
+      "total_ms": 21.721867999999997,
+      "mean_ms": 0.30169261111111106
+    },
+    {
+      "name": "triton_poi_fused_4",
+      "calls": 4060,
+      "total_ms": 21.196277,
+      "mean_ms": 0.005220757881773399
+    },
+    {
+      "name": "triton_red_fused_fused_add_rms_norm_0",
+      "calls": 4176,
+      "total_ms": 20.119656,
+      "mean_ms": 0.004817925287356322
+    },
+    {
+      "name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+      "calls": 4176,
+      "total_ms": 19.364797,
+      "mean_ms": 0.00463716403256705
+    },
+    {
+      "name": "triton_red_fused_3",
+      "calls": 4060,
+      "total_ms": 14.914907999999999,
+      "mean_ms": 0.003673622660098522
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 4, true>(flash::Flash_fwd_params)",
+      "calls": 1620,
+      "total_ms": 13.166468,
+      "mean_ms": 0.00812744938271605
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_s16816gemm_bf16_128x64_32x6_tn_align8::Params)",
+      "calls": 108,
+      "total_ms": 12.750493,
+      "mean_ms": 0.11806012037037036
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn",
+      "calls": 36,
+      "total_ms": 12.316895,
+      "mean_ms": 0.3421359722222222
+    },
+    {
+      "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+      "calls": 4032,
+      "total_ms": 11.510194,
+      "mean_ms": 0.0028547108134920635
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_tn",
+      "calls": 36,
+      "total_ms": 10.516118,
+      "mean_ms": 0.2921143888888889
+    },
+    {
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+      "calls": 3240,
+      "total_ms": 7.83469,
+      "mean_ms": 0.0024181141975308643
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 3, true>(flash::Flash_fwd_params)",
+      "calls": 1188,
+      "total_ms": 7.814528,
+      "mean_ms": 0.006577885521885521
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+      "calls": 36,
+      "total_ms": 2.722416,
+      "mean_ms": 0.07562266666666667
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(flash::Flash_fwd_params)",
+      "calls": 432,
+      "total_ms": 2.414881,
+      "mean_ms": 0.005590002314814814
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 2, true>(flash::Flash_fwd_params)",
+      "calls": 396,
+      "total_ms": 2.359142,
+      "mean_ms": 0.005957429292929293
+    },
+    {
+      "name": "memcpy32_post",
+      "calls": 1620,
+      "total_ms": 2.281195,
+      "mean_ms": 0.0014081450617283947
+    },
+    {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+      "calls": 116,
+      "total_ms": 1.295653,
+      "mean_ms": 0.011169422413793104
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "calls": 116,
+      "total_ms": 0.771168,
+      "mean_ms": 0.006647999999999999
+    },
+    {
+      "name": "triton_red_fused__to_copy_embedding_rms_norm_0",
+      "calls": 116,
+      "total_ms": 0.693861,
+      "mean_ms": 0.005981560344827586
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "calls": 232,
+      "total_ms": 0.63893,
+      "mean_ms": 0.002754008620689655
+    },
+    {
+      "name": "triton_poi_fused_2",
+      "calls": 116,
+      "total_ms": 0.602721,
+      "mean_ms": 0.005195870689655172
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+      "calls": 126,
+      "total_ms": 0.5158400000000001,
+      "mean_ms": 0.0040939682539682535
+    },
+    {
+      "name": "_compute_slot_mapping_kernel",
+      "calls": 116,
+      "total_ms": 0.439776,
+      "mean_ms": 0.0037911724137931033
+    },
+    {
+      "name": "triton_red_fused_1",
+      "calls": 116,
+      "total_ms": 0.41232100000000005,
+      "mean_ms": 0.003554491379310345
+    },
+    {
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+      "calls": 108,
+      "total_ms": 0.373927,
+      "mean_ms": 0.003462287037037037
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "calls": 116,
+      "total_ms": 0.27293,
+      "mean_ms": 0.002352844827586207
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+      "calls": 47,
+      "total_ms": 0.26624000000000003,
+      "mean_ms": 0.00566468085106383
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<long>, std::array<char*, 3ul>)",
+      "calls": 116,
+      "total_ms": 0.23852700000000002,
+      "mean_ms": 0.0020562672413793103
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul>)",
+      "calls": 116,
+      "total_ms": 0.214495,
+      "mean_ms": 0.001849094827586207
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+      "calls": 140,
+      "total_ms": 0.212165,
+      "mean_ms": 0.0015154642857142858
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+      "calls": 116,
+      "total_ms": 0.182531,
+      "mean_ms": 0.001573543103448276
+    },
+    {
+      "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+      "calls": 69,
+      "total_ms": 0.172736,
+      "mean_ms": 0.0025034202898550724
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+      "calls": 63,
+      "total_ms": 0.089733,
+      "mean_ms": 0.0014243333333333332
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<int>, std::array<char*, 1ul> >(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+      "calls": 45,
+      "total_ms": 0.071848,
+      "mean_ms": 0.0015966222222222222
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<long>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<long>, std::array<char*, 1ul>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+      "calls": 34,
+      "total_ms": 0.047491,
+      "mean_ms": 0.0013967941176470588
+    },
+    {
+      "name": "void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<4>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1}>(int, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<4>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1})",
+      "calls": 10,
+      "total_ms": 0.028126,
+      "mean_ms": 0.0028126
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)",
+      "calls": 14,
+      "total_ms": 0.022081,
+      "mean_ms": 0.0015772142857142857
+    }
+  ],
+  "annotations": [
+    {
+      "name": "execute_context_1(1258)_generation_0(0)",
+      "phase": "context_only",
+      "duration_ms": 53.749729,
+      "context_requests": 1,
+      "context_tokens": 1258,
+      "generation_requests": 0,
+      "generation_tokens": 0,
+      "start_ms": 0.0
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 127.363061,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 54.5965859375
+    },
+    {
+      "name": "execute_context_2(55)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 10.194597,
+      "context_requests": 2,
+      "context_tokens": 55,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 183.3669697265625
+    },
+    {
+      "name": "execute_context_2(970)_generation_3(3)",
+      "phase": "mixed",
+      "duration_ms": 27.193082999999998,
+      "context_requests": 2,
+      "context_tokens": 970,
+      "generation_requests": 3,
+      "generation_tokens": 3,
+      "start_ms": 201.832810546875
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.548665,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 229.9807060546875
+    },
+    {
+      "name": "execute_context_1(13)_generation_5(5)",
+      "phase": "mixed",
+      "duration_ms": 10.076642,
+      "context_requests": 1,
+      "context_tokens": 13,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 360.4288115234375
+    },
+    {
+      "name": "execute_context_0(0)_generation_6(6)",
+      "phase": "generation_only",
+      "duration_ms": 2.488163,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 6,
+      "generation_tokens": 6,
+      "start_ms": 381.623212890625
+    },
+    {
+      "name": "execute_context_0(0)_generation_6(6)",
+      "phase": "generation_only",
+      "duration_ms": 2.276105,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 6,
+      "generation_tokens": 6,
+      "start_ms": 407.47302734375
+    },
+    {
+      "name": "execute_context_0(0)_generation_6(6)",
+      "phase": "generation_only",
+      "duration_ms": 2.1788670000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 6,
+      "generation_tokens": 6,
+      "start_ms": 428.4924814453125
+    },
+    {
+      "name": "execute_context_0(0)_generation_6(6)",
+      "phase": "generation_only",
+      "duration_ms": 2.219986,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 6,
+      "generation_tokens": 6,
+      "start_ms": 449.7035322265625
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 22.261208,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 470.7811962890625
+    },
+    {
+      "name": "execute_context_1(1956)_generation_5(5)",
+      "phase": "mixed",
+      "duration_ms": 26.924633,
+      "context_requests": 1,
+      "context_tokens": 1956,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 494.14178515625
+    },
+    {
+      "name": "execute_context_0(0)_generation_6(6)",
+      "phase": "generation_only",
+      "duration_ms": 2.444069,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 6,
+      "generation_tokens": 6,
+      "start_ms": 521.904267578125
+    },
+    {
+      "name": "execute_context_1(21)_generation_4(4)",
+      "phase": "mixed",
+      "duration_ms": 10.725092,
+      "context_requests": 1,
+      "context_tokens": 21,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 764.298318359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.673354,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 786.3119560546875
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.625096,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 814.020849609375
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.7988139999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 836.117369140625
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.5453110000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 858.0127646484375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.832643,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 879.478333984375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.341875,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 901.107359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.347791,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 922.222162109375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.744529,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 943.1458310546875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.386265,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 963.8146767578125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.398545,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 983.406853515625
+    },
+    {
+      "name": "execute_context_1(22)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 9.666872999999999,
+      "context_requests": 1,
+      "context_tokens": 22,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1003.3026318359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.257257,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1022.6110185546875
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.5088049999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1045.2878720703125
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.243342,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1065.8742294921874
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.0669389999999996,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1086.44527734375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 4.918747000000001,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1107.02673828125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 4.7615050000000005,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1127.6181904296875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.338457,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1147.153568359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.384406,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1166.6943955078125
+    },
+    {
+      "name": "execute_context_1(1818)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 27.44157,
+      "context_requests": 1,
+      "context_tokens": 1818,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1186.486673828125
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.42748,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1214.6591982421876
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.937167,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1450.0636796875
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.9659679999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1471.32793359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.6829899999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1492.6545419921874
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.854685,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1513.794091796875
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.5806810000000002,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1534.7198447265625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.805335,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1555.8322255859375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.383422,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1576.2760634765625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.6652150000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1595.75208203125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.610029,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1615.26530859375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.432006,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1634.7151630859375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.367878,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1654.2050693359374
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.208757,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1673.84531640625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.488187,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1693.2117373046874
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.425869,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1712.7953046875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.1865419999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1732.4668974609374
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.291545,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1751.9764091796876
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.358031,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1771.492302734375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.565042,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1791.1519560546874
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.5336640000000004,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1810.82837890625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.445306,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1830.368015625
+    },
+    {
+      "name": "execute_context_1(28)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 10.7553,
+      "context_requests": 1,
+      "context_tokens": 28,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1850.2307431640625
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.4046819999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1869.6660576171876
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.499578,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1893.14770703125
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.418708,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1913.8483974609376
+    },
+    {
+      "name": "execute_context_1(26)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 10.554644,
+      "context_requests": 1,
+      "context_tokens": 26,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 1934.5585458984374
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 3.474641,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1954.8997861328126
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 4.87612,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1978.0433603515626
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.263021,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 1998.6645830078126
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.512626,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2019.44030078125
+    },
+    {
+      "name": "execute_context_2(934)_generation_2(2)",
+      "phase": "mixed",
+      "duration_ms": 27.803984,
+      "context_requests": 2,
+      "context_tokens": 934,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2040.35798046875
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.41688,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2069.0479921875
+    },
+    {
+      "name": "execute_context_1(19)_generation_4(4)",
+      "phase": "mixed",
+      "duration_ms": 10.445592000000001,
+      "context_requests": 1,
+      "context_tokens": 19,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2193.8719130859376
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.568301,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 2214.994818359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.702912,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 2241.4514462890625
+    },
+    {
+      "name": "execute_context_0(0)_generation_5(5)",
+      "phase": "generation_only",
+      "duration_ms": 2.6416399999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 5,
+      "generation_tokens": 5,
+      "start_ms": 2262.6224111328124
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 3.016175,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2283.7536279296874
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.295634,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2304.694568359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.205982,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2325.52101953125
+    },
+    {
+      "name": "execute_context_0(0)_generation_4(4)",
+      "phase": "generation_only",
+      "duration_ms": 2.1754450000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 4,
+      "generation_tokens": 4,
+      "start_ms": 2346.500029296875
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.3309409999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2367.157828125
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.153435,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2387.9654619140624
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.195578,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2408.44439453125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.793252,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2428.7390048828124
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.3733049999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2449.093037109375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.5623899999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2468.8658681640627
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.336989,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2488.30951953125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.360821,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2507.924439453125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.546363,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2527.5773251953124
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.637441,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2547.196103515625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.6526509999999996,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2566.85212890625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.622959,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2586.4160224609377
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.745556,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2606.0041845703126
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.638913,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2625.634427734375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.622793,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2645.2400322265626
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.750601,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2664.9271669921877
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.776537,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2684.466357421875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.771925,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2703.9603017578124
+    },
+    {
+      "name": "execute_context_0(0)_generation_0(0)",
+      "phase": "empty",
+      "duration_ms": 0.373133,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 0,
+      "generation_tokens": 0,
+      "start_ms": 2725.523248046875
+    },
+    {
+      "name": "execute_context_1(1018)_generation_0(0)",
+      "phase": "context_only",
+      "duration_ms": 31.675926,
+      "context_requests": 1,
+      "context_tokens": 1018,
+      "generation_requests": 0,
+      "generation_tokens": 0,
+      "start_ms": 2742.829111328125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.645337,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2775.2307958984375
+    },
+    {
+      "name": "execute_context_1(25)_generation_1(1)",
+      "phase": "mixed",
+      "duration_ms": 11.02623,
+      "context_requests": 1,
+      "context_tokens": 25,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 2882.8264794921874
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 3.527386,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2902.4914365234376
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.6821770000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2925.4544208984375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.865801,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2945.813474609375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.9770390000000004,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2966.24101171875
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.565637,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 2986.224724609375
+    },
+    {
+      "name": "execute_context_1(23)_generation_2(2)",
+      "phase": "mixed",
+      "duration_ms": 10.982558000000001,
+      "context_requests": 1,
+      "context_tokens": 23,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3006.31373828125
+    },
+    {
+      "name": "execute_context_0(0)_generation_3(3)",
+      "phase": "generation_only",
+      "duration_ms": 2.484214,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 3,
+      "generation_tokens": 3,
+      "start_ms": 3025.9438251953125
+    },
+    {
+      "name": "execute_context_0(0)_generation_3(3)",
+      "phase": "generation_only",
+      "duration_ms": 2.656131,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 3,
+      "generation_tokens": 3,
+      "start_ms": 3049.783234375
+    },
+    {
+      "name": "execute_context_0(0)_generation_3(3)",
+      "phase": "generation_only",
+      "duration_ms": 2.748522,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 3,
+      "generation_tokens": 3,
+      "start_ms": 3069.5156611328125
+    },
+    {
+      "name": "execute_context_0(0)_generation_3(3)",
+      "phase": "generation_only",
+      "duration_ms": 2.6041790000000002,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 3,
+      "generation_tokens": 3,
+      "start_ms": 3089.6719052734375
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.864833,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3109.6132333984374
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.783096,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3129.4539580078126
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.6691309999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3149.5151552734374
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.400723,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3169.3701494140623
+    },
+    {
+      "name": "execute_context_0(0)_generation_2(2)",
+      "phase": "generation_only",
+      "duration_ms": 2.5348409999999997,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 2,
+      "generation_tokens": 2,
+      "start_ms": 3189.274466796875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.6080590000000003,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3209.265193359375
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.484976,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3229.154705078125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.722365,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3248.323595703125
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.464531,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3267.47697265625
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.460006,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3286.783435546875
+    },
+    {
+      "name": "execute_context_0(0)_generation_1(1)",
+      "phase": "generation_only",
+      "duration_ms": 2.801602,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 1,
+      "generation_tokens": 1,
+      "start_ms": 3306.017525390625
+    },
+    {
+      "name": "execute_context_0(0)_generation_0(0)",
+      "phase": "empty",
+      "duration_ms": 0.18859399999999998,
+      "context_requests": 0,
+      "context_tokens": 0,
+      "generation_requests": 0,
+      "generation_tokens": 0,
+      "start_ms": 3325.325849609375
+    }
+  ],
+  "trace_sha256": "1e2b6c561407fd4e87e77a97c2f98500cb0e9307d1091e9a022e1d99935ac18b",
+  "file": "traces/a10-study-01-on/rank0.1795891235670158401.pt.trace.json.gz",
+  "context_tokens": 8186
+}

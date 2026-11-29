@@ -1,0 +1,12 @@
+[
+  {
+    "file": "traces/a10-study-01-on/modal_1092.async_llm.1795891234987029263.pt.trace.json.gz",
+    "sha256": "cf6ee2ddf7b65d326154cc295eb07356fbc1f3ef08ce0033532097d6279e9c01",
+    "kernel_count": 0
+  },
+  {
+    "file": "traces/a10-study-01-on/rank0.1795891235670158401.pt.trace.json.gz",
+    "sha256": "1e2b6c561407fd4e87e77a97c2f98500cb0e9307d1091e9a022e1d99935ac18b",
+    "kernel_count": 60396
+  }
+]

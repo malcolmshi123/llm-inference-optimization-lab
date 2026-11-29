@@ -1,0 +1,154 @@
+{
+  "kind": "filing_session_report",
+  "client_name": "aiperf",
+  "client_version": "0.14.0",
+  "client_protocol": "aiperf-inputs-json-v1",
+  "gpu_validation": {
+    "hardware_validation": "matched",
+    "run_count": 4,
+    "gpu": {
+      "name": "NVIDIA A10",
+      "memory_mib": 23028,
+      "driver_version": "620.70.06"
+    }
+  },
+  "physical_gpu_validation": "matched",
+  "container_validation": "matched",
+  "runs": [
+    {
+      "run": "r1-off-long",
+      "completed": 18,
+      "output_tokens": 247,
+      "runtime_gpu": {
+        "name": "NVIDIA A10",
+        "uuid": "GPU-3a52fec2-c421-3182-feb3-6f1b6ed0a528",
+        "memory_mib": 23028,
+        "driver_version": "620.70.06",
+        "cloud_provider": "CLOUD_PROVIDER_OCI",
+        "region": "eu-west",
+        "container_id": "ta-01M8HPMWV43J1WSEGX81JCCEHR"
+      },
+      "invocation_metrics": {
+        "prefix_queries_tokens": 0.0,
+        "prefix_hits_tokens": 0.0,
+        "new_prefill_tokens": 24154.0,
+        "preemptions": 0.0,
+        "token_cache_hit_rate": null
+      },
+      "median_ttft_ms": 1032.4622,
+      "median_e2el_ms": 1969.4314,
+      "output_throughput": 41.159100252070324,
+      "server_mean_ttft_ms": 700.7735702726576,
+      "server_mean_e2el_ms": 1421.6970205307007,
+      "mean_client_server_e2el_gap_ms": 373.14091280263256
+    },
+    {
+      "run": "r1-on-long",
+      "completed": 18,
+      "output_tokens": 247,
+      "runtime_gpu": {
+        "name": "NVIDIA A10",
+        "uuid": "GPU-3a52fec2-c421-3182-feb3-6f1b6ed0a528",
+        "memory_mib": 23028,
+        "driver_version": "620.70.06",
+        "cloud_provider": "CLOUD_PROVIDER_OCI",
+        "region": "eu-west",
+        "container_id": "ta-01M8HPMWV43J1WSEGX81JCCEHR"
+      },
+      "invocation_metrics": {
+        "prefix_queries_tokens": 24154.0,
+        "prefix_hits_tokens": 15968.0,
+        "new_prefill_tokens": 8186.0,
+        "preemptions": 0.0,
+        "token_cache_hit_rate": 0.6610913306284674
+      },
+      "median_ttft_ms": 504.6483,
+      "median_e2el_ms": 880.6654000000001,
+      "output_throughput": 63.75885502725794,
+      "server_mean_ttft_ms": 154.8840602238973,
+      "server_mean_e2el_ms": 526.8818802303738,
+      "mean_client_server_e2el_gap_ms": 374.77910865851504
+    },
+    {
+      "run": "r2-on-long",
+      "completed": 18,
+      "output_tokens": 247,
+      "runtime_gpu": {
+        "name": "NVIDIA A10",
+        "uuid": "GPU-3a52fec2-c421-3182-feb3-6f1b6ed0a528",
+        "memory_mib": 23028,
+        "driver_version": "620.70.06",
+        "cloud_provider": "CLOUD_PROVIDER_OCI",
+        "region": "eu-west",
+        "container_id": "ta-01M8HPMWV43J1WSEGX81JCCEHR"
+      },
+      "invocation_metrics": {
+        "prefix_queries_tokens": 24154.0,
+        "prefix_hits_tokens": 15968.0,
+        "new_prefill_tokens": 8186.0,
+        "preemptions": 0.0,
+        "token_cache_hit_rate": 0.6610913306284674
+      },
+      "median_ttft_ms": 528.23145,
+      "median_e2el_ms": 868.2684999999999,
+      "output_throughput": 64.01376850636103,
+      "server_mean_ttft_ms": 171.8801392449273,
+      "server_mean_e2el_ms": 560.0418382220798,
+      "mean_client_server_e2el_gap_ms": 369.87227844458687
+    },
+    {
+      "run": "r2-off-long",
+      "completed": 18,
+      "output_tokens": 247,
+      "runtime_gpu": {
+        "name": "NVIDIA A10",
+        "uuid": "GPU-3a52fec2-c421-3182-feb3-6f1b6ed0a528",
+        "memory_mib": 23028,
+        "driver_version": "620.70.06",
+        "cloud_provider": "CLOUD_PROVIDER_OCI",
+        "region": "eu-west",
+        "container_id": "ta-01M8HPMWV43J1WSEGX81JCCEHR"
+      },
+      "invocation_metrics": {
+        "prefix_queries_tokens": 0.0,
+        "prefix_hits_tokens": 0.0,
+        "new_prefill_tokens": 24154.0,
+        "preemptions": 0.0,
+        "token_cache_hit_rate": null
+      },
+      "median_ttft_ms": 820.419,
+      "median_e2el_ms": 1630.07485,
+      "output_throughput": 51.43556238123747,
+      "server_mean_ttft_ms": 515.4018269644844,
+      "server_mean_e2el_ms": 1238.3328411314224,
+      "mean_client_server_e2el_gap_ms": 368.4534977574665
+    }
+  ],
+  "comparisons": {
+    "r1": {
+      "treatment": "cache",
+      "hardware_validation": "matched",
+      "changes_pct": {
+        "median_ttft_ms": -51.121861894798656,
+        "median_e2el_ms": -55.2832660228734,
+        "output_throughput": 54.90828185451122,
+        "request_throughput": 54.908281854511245
+      },
+      "interpretation": "Right relative to left. Negative latency is faster; positive throughput is higher. One session pair does not establish statistical significance. Observed GPU model, memory, and driver match.",
+      "identical_generated_texts": true
+    },
+    "r2": {
+      "treatment": "cache",
+      "hardware_validation": "matched",
+      "changes_pct": {
+        "median_ttft_ms": -35.61442994372388,
+        "median_e2el_ms": -46.734439832624865,
+        "output_throughput": 24.45429882129919,
+        "request_throughput": 24.45429882129919
+      },
+      "interpretation": "Right relative to left. Negative latency is faster; positive throughput is higher. One session pair does not establish statistical significance. Observed GPU model, memory, and driver match.",
+      "identical_generated_texts": true
+    }
+  },
+  "interpretation": "Two pairs of curated filing questions under simulated load. Client timings include transport; server means are supplementary. Output equality does not establish answer quality. Profiled runs are excluded."
+}

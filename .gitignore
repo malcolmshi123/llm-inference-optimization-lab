@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+/.venv-benchmark/
 env/
 venv/
 ENV/
@@ -226,3 +227,6 @@ __marimo__/
 # Personal learning
 /examples/
 docs/project-learnings.md
+
+# Local agent notes, internal reports, and historical source backups
+/archive/

@@ -8,6 +8,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from bench.batch_results import write_json
 from bench.cache_metrics import (
     cache_configuration,
     interval_summary,
@@ -16,7 +17,6 @@ from bench.cache_metrics import (
     process_identity,
     validate_completed_requests,
 )
-from bench.cache_study import write_json
 from bench.cache_workloads import load_manifest
 from bench.compare_cache import validate_request
 from bench.plot_style import BLUE, FIGURE_STYLE, ORANGE, label_figure

@@ -1,0 +1,26 @@
+{
+  "kind": "filing_profile_diagnostic",
+  "captures": {
+    "off": {
+      "summed_kernel_ms": 4371.745486,
+      "kernel_union_ms": 4369.695462890625,
+      "kernel_span_ms": 4533.393770507812,
+      "kernel_count": 38466,
+      "context_tokens": 24154,
+      "trace_sha256": "04fae9866ae762bae8d14be0c9486cf2ebc44fac31204d156410ed6c07532422",
+      "file": "traces/a10-study-01-off/rank0.1795891164173752444.pt.trace.json.gz"
+    },
+    "on": {
+      "summed_kernel_ms": 3276.631978,
+      "kernel_union_ms": 3273.2106826171876,
+      "kernel_span_ms": 3340.698724609375,
+      "kernel_count": 60396,
+      "context_tokens": 8186,
+      "trace_sha256": "1e2b6c561407fd4e87e77a97c2f98500cb0e9307d1091e9a022e1d99935ac18b",
+      "file": "traces/a10-study-01-on/rank0.1795891235670158401.pt.trace.json.gz"
+    }
+  },
+  "summed_kernel_change_pct": -25.049800165791257,
+  "identical_generated_texts": true,
+  "interpretation": "Single profiled diagnostic pair; kernel sums are not utilization, isolated prefill GPU time, or unprofiled speedup."
+}
